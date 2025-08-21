@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crafted Frames Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0e0f12; --card:#151821; --muted:#8b93a7; --text:#e8ebf3; --accent:#6ee7b7; --accent2:#60a5fa; --danger:#ef4444; --warning:#f59e0b;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif;background:linear-gradient(120deg,#0e0f12,#0b1020);color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    header{position:sticky;top:0;z-index:50;background:rgba(14,15,18,.7);backdrop-filter:blur(10px);border-bottom:1px solid #1f2430}
+    .nav{max-width:1200px;margin:auto;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 18px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.5px}
+    .brand .logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--accent2),var(--accent));display:grid;place-items:center;color:#0b0d12;font-weight:800}
+    .actions{display:flex;gap:10px;align-items:center}
+    .nav-links{display:flex;gap:10px}
+    .nav-link{padding:10px 14px;border-radius:12px;border:1px solid #2a3142;background:#1a1f2b;color:var(--text);cursor:pointer;font-weight:600;transition:background .2s}
+    .nav-link:hover{background:#232a3a}
+    .nav-link.active{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#0b0d12;border:none}
+    .btn{padding:10px 14px;border-radius:12px;border:1px solid #2a3142;background:#1a1f2b;color:var(--text);cursor:pointer;font-weight:600;transition:transform .05s ease,background .2s}
+    .btn:hover{background:#232a3a}
+    .btn.acc{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#0b0d12;border:none}
+    .btn.danger{background:#2b1718;border-color:#4e2326;color:#ffb4b4}
+    .toolbar{max-width:1200px;margin:18px auto 0;display:grid;gap:12px;padding:0 18px 18px}
+    .filters{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+    .input, select, textarea{width:100%;padding:12px 12px;border-radius:12px;border:1px solid #2a3142;background:#121520;color:var(--text)}
+    .chipbar{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{padding:6px 10px;border:1px solid #2a3142;border-radius:999px;background:#141927;color:var(--muted);cursor:pointer}
+    .chip.active{border-color:var(--accent2);color:#cfe7ff;background:rgba(96,165,250,.08)}
+    .grid{max-width:1200px;margin:0 auto 80px;display:grid;gap:16px;padding:0 18px 40px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+    .card{background:var(--card);border:1px solid #232838;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .12s ease, box-shadow .2s}
+    .card:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.35)}
+    .thumb{aspect-ratio:1/1.05;background:#0f131d;display:grid;place-items:center;overflow:hidden}
+    .thumb img{width:100%;height:100%;object-fit:cover}
+    .card-body{display:grid;gap:8px;padding:12px 14px}
+    .title{font-weight:600}
+    .muted{color:var(--muted);font-size:.9rem}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .price{font-weight:700}
+    .badge{padding:4px 8px;border-radius:999px;border:1px solid #2a3142;background:#121520;color:#c6d0e8;font-size:.75rem}
+    .cta{margin-top:2px;display:flex;gap:8px}
+    .btn.sm{padding:8px 10px;border-radius:10px}
+    dialog{border:none;border-radius:16px;background:#0f1320;color:var(--text);max-width:980px;width:clamp(320px,90vw,980px);}
+    dialog::backdrop{background:rgba(0,0,0,.55)}
+    .modal-header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #1f2432}
+    .modal-body{padding:14px}
+    .admin-grid{display:grid;grid-template-columns:360px 1fr;gap:18px}
+    .panel{background:#0c101a;border:1px solid #1f2432;border-radius:14px;padding:14px}
+    .panel h3{margin:.2rem 0 1rem}
+    .admin-list{width:100%;border-collapse:collapse}
+    .admin-list th,.admin-list td{border-bottom:1px solid #1f2432;padding:10px;text-align:left}
+    .admin-list tr:hover{background:#0f1421}
+    .inline{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .helper{font-size:.85rem;color:var(--muted)}
+    .hide{display:none !important}
+    .sep{height:1px;background:#1f2432;margin:8px 0}
+    .right{margin-left:auto}
+    .pill{padding:4px 10px;border-radius:999px;background:#101828;border:1px solid #233046;font-size:.8rem}
+    footer{max-width:1200px;margin:0 auto;padding:18px;color:#94a3b8}
+    .footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+    .footer-contact{display:flex;flex-direction:column;gap:8px}
+    .footer-contact a{display:flex;align-items:center;gap:8px;color:#94a3b8}
+    .footer-contact a:hover{color:var(--accent)}
+    .footer-contact svg{width:16px;height:16px;fill:currentColor}
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="brand">
+        <div class="logo">CF</div>
+        <div>
+          <div>Crafted Frames</div>
+          <div class="muted" style="font-size:.8rem">Hand‑crafted art frames</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="btnSettings" class="btn" title="Set WhatsApp number">Settings ⚙️</button>
+        <button id="btnAdmin" class="btn acc">Admin Login</button>
+      </div>
+    </nav>
+  </header>
+
+  <section id="framesSection" class="toolbar">
+    <div class="filters">
+      <div style="grid-column: span 4;">
+        <input id="searchCategory" class="input" placeholder="Search by category (e.g., Wood, Metal, Modern)" />
+      </div>
+      <div style="grid-column: span 3;">
+        <select id="filterCategory">
+          <option value="">All Categories</option>
+        </select>
+      </div>
+      <div style="grid-column: span 2;">
+        <input id="minPrice" class="input" type="number" min="0" placeholder="Min Price (₹)" />
+      </div>
+      <div style="grid-column: span 2;">
+        <input id="maxPrice" class="input" type="number" min="0" placeholder="Max Price (₹)" />
+      </div>
+      <div style="grid-column: span 1;">
+        <button id="btnClear" class="btn" style="width:100%">Clear</button>
+      </div>
+    </div>
+    <div class="chipbar" id="chipbar"></div>
+  </section>
+
+  <main id="framesGrid" class="grid"></main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        © <span id="year"></span> Crafted Frames
+      </div>
+      <div class="footer-contact">
+        <a href="https://www.instagram.com/crafted__frames_?igsh=emR2MTIzNWw0NmE2" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849s-.012 3.584-.069 4.849c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.069-1.645-.069-4.849s.012-3.584.069-4.849c.149-3.225 1.664-4.771 4.919-4.919 1.266-.058 1.644-.07 4.85-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.058 1.281-.073 1.689-.073 4.948s.014 3.668.073 4.948c.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072s3.668-.014 4.948-.072c4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948s-.014-3.667-.073-4.948c-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          @craftedframes
+        </a>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="viewModal">
+    <div class="modal-header">
+      <div style="font-weight:700" id="viewTitle">Frame</div>
+      <button class="btn" onclick="viewModal.close()">Close</button>
+    </div>
+    <div class="modal-body">
+      <img id="viewImage" alt="Frame" style="width:100%;border-radius:12px" />
+      <div class="row" style="margin-top:10px">
+        <span class="badge" id="viewCategory"></span>
+        <span class="price" id="viewPrice"></span>
+        <a id="viewWhatsApp" class="btn acc right" target="_blank">WhatsApp to Buy</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="settingsModal">
+    <div class="modal-header">
+      <div style="font-weight:700">Settings</div>
+      <button class="btn" onclick="settingsModal.close()">Close</button>
+    </div>
+    <div class="modal-body">
+      <div class="panel">
+        <h3>Admin Settings</h3>
+        <label>Admin Password</label>
+        <input id="adminPassSettings" class="input" type="password" placeholder="Enter admin password" />
+     
+        <div class="sep"></div>
+        <label>Admin WhatsApp Number (with country code, no +)</label>
+        <input id="waNumber" class="input" placeholder="e.g., 919876543210" />
+        <div class="helper">Used for the green WhatsApp buttons. Example India format: <code>91XXXXXXXXXX</code>.</div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn acc" onclick="saveSettings()">Save</button>
+          <button class="btn" onclick="resetDemo()">Reset Demo Data</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="adminModal">
+    <div class="modal-header">
+      <div style="font-weight:700">Admin Dashboard</div>
+      <div>
+        <button class="btn" onclick="adminModal.close()">Close</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div id="adminLogin">
+        <div class="panel">
+          <h3>Login</h3>
+          <input id="adminPass" class="input" type="password" placeholder="Enter admin password" />
+          <div class="row" style="margin-top:10px">
+            <button class="btn acc" onclick="adminDoLogin()">Login</button>
+          </div>
+          
+        </div>
+      </div>
+
+      <div id="adminArea" class="hide">
+        <div class="admin-grid">
+          <div class="panel">
+            <h3 id="formTitle">Add New Frame</h3>
+            <div class="inline">
+              <div>
+                <label>Title</label>
+                <input id="fTitle" class="input" placeholder="Vintage Rose Frame" />
+              </div>
+              <div>
+                <label>Category</label>
+                <input id="fCategory" class="input" placeholder="Wood / Metal / Modern" />
+              </div>
+            </div>
+            <div class="inline" style="margin-top:10px">
+              <div>
+                <label>Price (₹)</label>
+                <input id="fPrice" class="input" type="number" min="0" placeholder="1999" />
+              </div>
+              <div>
+                <label>Image Source</label>
+                <select id="fImgSource" class="input">
+                  <option value="url">Image URL</option>
+                  <option value="file">Upload File</option>
+                </select>
+              </div>
+            </div>
+            <div id="urlRow" style="margin-top:10px">
+              <input id="fImageURL" class="input" placeholder="https://..." />
+            </div>
+            <div id="fileRow" class="hide" style="margin-top:10px">
+              <input id="fImageFile" class="input" type="file" accept="image/*" />
+             
+            </div>
+            <div class="row" style="margin-top:12px">
+              <button class="btn acc" id="btnSave" onclick="saveFrame()">Save Frame</button>
+              <button class="btn" id="btnCancelEdit" onclick="cancelEdit()">Cancel</button>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Manage Frames</h3>
+            <table class="admin-list" id="adminTable">
+              <thead>
+                <tr>
+                  <th style="width:60px">#</th>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // ====== Simple "DB" using LocalStorage ======
+    const LS_KEY = 'crafted_frames_db_v1';
+    const WA_KEY = 'crafted_frames_whatsapp';
+    const PASS_KEY = 'crafted_frames_admin_pass';
+    const DEFAULT_PASS = 'admin123';
+
+    const $ = (q) => document.querySelector(q);
+    const $$ = (q) => Array.from(document.querySelectorAll(q));
+
+    const yearEl = $('#year'); yearEl.textContent = new Date().getFullYear();
+
+    // Init database with seed items and password if empty
+    function seedIfNeeded(){
+      const has = localStorage.getItem(LS_KEY);
+      if(!has){
+        const demo = [
+          {id: crypto.randomUUID(), title:'Vintage Rose', category:'Wood', price:1899, image:'https://images.unsplash.com/photo-1523419409543-15e4a8df4035?q=80&w=1200&auto=format&fit=crop'},
+          {id: crypto.randomUUID(), title:'Minimal Matte Black', category:'Metal', price:2499, image:'https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=1200&auto=format&fit=crop'},
+          {id: crypto.randomUUID(), title:'Pastel Bloom', category:'Modern', price:1599, image:'https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=1200&auto=format&fit=crop'},
+          {id: crypto.randomUUID(), title:'Rustic Oak', category:'Wood', price:2799, image:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=1200&auto=format&fit=crop'},
+          {id: crypto.randomUUID(), title:'Golden Luxe', category:'Classic', price:3499, image:'https://images.unsplash.com/photo-1493666438817-866a91353ca9?q=80&w=1200&auto=format&fit=crop'},
+        ];
+        localStorage.setItem(LS_KEY, JSON.stringify(demo));
+        localStorage.setItem(WA_KEY, '919999999999');
+      }
+      if(!localStorage.getItem(PASS_KEY)){
+        localStorage.setItem(PASS_KEY, DEFAULT_PASS);
+      }
+    }
+
+    function readDB(){ try { return JSON.parse(localStorage.getItem(LS_KEY) || '[]'); } catch{ return [] } }
+    function writeDB(arr){ localStorage.setItem(LS_KEY, JSON.stringify(arr)); }
+
+    // ====== WhatsApp and Password ======
+    function getWANumber(){ return localStorage.getItem(WA_KEY) || '' }
+    function getAdminPass(){ return localStorage.getItem(PASS_KEY) || DEFAULT_PASS }
+    function saveSettings(){
+      const pass = $('#adminPassSettings').value.trim();
+      const wa = $('#waNumber').value.trim();
+      if(pass !== getAdminPass()){
+        alert('Incorrect admin password');
+        return;
+      }
+      if(wa){
+        localStorage.setItem(WA_KEY, wa);
+      }
+      settingsModal.close();
+      render();
+    }
+
+    // ====== Render Grid ======
+    function unique(arr){ return [...new Set(arr)] }
+    function getFilters(){
+      return {
+        q: $('#searchCategory').value.trim().toLowerCase(),
+        cat: $('#filterCategory').value,
+        min: parseInt($('#minPrice').value || '0',10),
+        max: parseInt($('#maxPrice').value || '0',10),
+      }
+    }
+    function passFilters(item, F){
+      if(F.q && !item.category.toLowerCase().includes(F.q)) return false;
+      if(F.cat && item.category !== F.cat) return false;
+      if(F.min && item.price < F.min) return false;
+      if(F.max && item.price > F.max) return false;
+      return true;
+    }
+    function ellipsis(txt,len=36){ return txt.length>len ? txt.slice(0,len-1)+'…' : txt }
+    function cardHTML(it){
+      const wa = getWANumber();
+      const msg = encodeURIComponent(`Hi! I'm interested in the \"${it.title}\" frame (Category: ${it.category}, Price: ₹${it.price}). Could you please share price & address details?${it.image?.startsWith('http') ? `\nImage: ${it.image}`:''}`);
+      const waHref = wa ? `https://wa.me/${wa}?text=${msg}` : '#';
+      return `
+        <article class="card">
+          <div class="thumb" onclick="openView('${it.id}')">
+            <img loading="lazy" src="${it.image}" alt="${it.title}">
+          </div>
+          <div class="card-body">
+            <div class="row"><span class="title">${ellipsis(it.title)}</span><span class="badge">${it.category}</span></div>
+            <div class="row"><span class="muted">Handmade • Ready to ship</span><span class="price">₹${it.price}</span></div>
+            <div class="cta">
+              <a class="btn sm acc" ${wa?`href="${waHref}" target="_blank"`:''}>WhatsApp</a>
+              <button class="btn sm" onclick="openView('${it.id}')">View</button>
+            </div>
+          </div>
+        </article>`
+    }
+    function render(){
+      const data = readDB();
+      const cats = unique(data.map(d=>d.category)).sort();
+      const sel = $('#filterCategory');
+      sel.innerHTML = '<option value="">All Categories</option>' + cats.map(c=>`<option>${c}</option>`).join('');
+      const chips = $('#chipbar'); chips.innerHTML = cats.map(c=>`<div class="chip" onclick="chipFilter('${c}')">${c}</div>`).join('');
+      const F = getFilters();
+      const filtered = data.filter(it=>passFilters(it,F));
+      $('#framesGrid').innerHTML = filtered.map(cardHTML).join('') || `<div class="muted">No frames match your filter.</div>`;
+      fillAdminTable(data);
+      $('#waNumber').value = getWANumber();
+      // Update footer phone number
+      const wa = getWANumber();
+      const phoneEl = $('#footerPhone');
+      phoneEl.href = wa ? `tel:+${wa}` : '#';
+      phoneEl.innerHTML = wa ? `<svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2zm1.54-4.74c-.15-.45-.55-.74-1.02-.74H4.5c-.55 0-1 .45-1 1 0 8.28 6.72 15 15 15 .55 0 1-.45 1-1v-2.64c0-.47-.29-.87-.74-1.02-.98-.32-1.98-.49-3-.49-.55 0-1.07.17-1.49.49l-2.45 2.45c-2.56-1.31-4.74-3.49-6.05-6.05l2.45-2.45c.32-.42.49-.94.49-1.49 0-1.02-.17-2.02-.49-3zm9.24 2.24c.55 0 1-.45 1-1s-.45-1-1-1-1 .45-1 1 .45 1 1 1z"/></svg> +${wa}` : `<svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2zm1.54-4.74c-.15-.45-.55-.74-1.02-.74H4.5c-.55 0-1 .45-1 1 0 8.28 6.72 15 15 15 .55 0 1-.45 1-1v-2.64c0-.47-.29-.87-.74-1.02-.98-.32-1.98-.49-3-.49-.55 0-1.07.17-1.49.49l-2.45 2.45c-2.56-1.31-4.74-3.49-6.05-6.05l2.45-2.45c.32-.42.49-.94.49-1.49 0-1.02-.17-2.02-.49-3zm9.24 2.24c.55 0 1-.45 1-1s-.45-1-1-1-1 .45-1 1 .45 1 1 1z"/></svg> No phone number set`;
+    }
+    function chipFilter(c){ $('#filterCategory').value = c; render(); $$('#chipbar .chip').forEach(ch=>ch.classList.toggle('active', ch.textContent===c)); }
+
+    // ====== View Modal ======
+    function findById(id){ return readDB().find(x=>x.id===id) }
+    function openView(id){
+      const it = findById(id); if(!it) return;
+      $('#viewTitle').textContent = it.title;
+      $('#viewImage').src = it.image;
+      $('#viewCategory').textContent = it.category;
+      $('#viewPrice').textContent = '₹'+it.price;
+      const wa = getWANumber();
+      const msg = encodeURIComponent(`Hi! I'm interested in the \"${it.title}\" frame (Category: ${it.category}, Price: ₹${it.price}). ${it.image?.startsWith('http') ? `Image: ${it.image}`:''}`);
+      const link = wa?`https://wa.me/${wa}?text=${msg}`:'#';
+      const a = $('#viewWhatsApp'); a.href = link; a.classList.toggle('hide', !wa);
+      viewModal.showModal();
+    }
+
+    // ====== Admin ======
+    const state = { editId:null, logged:false };
+    function adminDoLogin(){
+      const pass = $('#adminPass').value.trim();
+      if(pass === getAdminPass()){ state.logged = true; $('#adminLogin').classList.add('hide'); $('#adminArea').classList.remove('hide'); }
+      else{ alert('Wrong password'); }
+    }
+    function saveFrame(){
+      const title = $('#fTitle').value.trim();
+      const category = $('#fCategory').value.trim();
+      const price = parseInt($('#fPrice').value||'0',10);
+      const src = $('#fImgSource').value;
+      if(!title || !category || !price){ alert('Please fill Title, Category and Price'); return }
+      const afterImage = (imgData)=>{
+        const db = readDB();
+        if(state.editId){
+          const i = db.findIndex(x=>x.id===state.editId);
+          if(i>-1){ db[i] = {...db[i], title, category, price, image: imgData || db[i].image}; }
+          writeDB(db); state.editId=null; $('#formTitle').textContent='Add New Frame';
+        }else{
+          db.unshift({id: crypto.randomUUID(), title, category, price, image: imgData});
+          writeDB(db);
+        }
+        clearForm(); render();
+      }
+      if(src==='url'){
+        const url = $('#fImageURL').value.trim();
+        if(!url){ alert('Please paste an Image URL'); return }
+        afterImage(url);
+      }else{
+        const file = $('#fImageFile').files[0];
+        if(!file){ alert('Please choose an image file'); return }
+        const fr = new FileReader();
+        fr.onload = ()=> afterImage(fr.result);
+        fr.readAsDataURL(file);
+      }
+    }
+    function clearForm(){
+      $('#fTitle').value=''; $('#fCategory').value=''; $('#fPrice').value=''; $('#fImageURL').value=''; $('#fImageFile').value=''; $('#btnCancelEdit').classList.remove('danger'); $('#btnSave').textContent='Save Frame';
+    }
+    function cancelEdit(){ state.editId=null; $('#formTitle').textContent='Add New Frame'; clearForm(); }
+    function editFrame(id){
+      const it = findById(id); if(!it) return;
+      state.editId = id; $('#formTitle').textContent='Edit Frame';
+      $('#fTitle').value = it.title; $('#fCategory').value = it.category; $('#fPrice').value = it.price;
+      if(it.image?.startsWith('http')){ $('#fImgSource').value='url'; toggleImgSource(); $('#fImageURL').value=it.image; }
+      else{ $('#fImgSource').value='file'; toggleImgSource(); }
+      $('#btnSave').textContent='Update Frame';
+      $('#btnCancelEdit').classList.add('danger');
+      adminModal.showModal();
+    }
+    function deleteFrame(id){
+      if(!confirm('Delete this frame?')) return;
+      const db = readDB().filter(x=>x.id!==id);
+      writeDB(db);
+      render();
+    }
+    function fillAdminTable(db){
+      const tbody = $('#adminTbody'); if(!tbody) return;
+      tbody.innerHTML = db.map((x,i)=>`<tr>
+        <td>${i+1}</td>
+        <td>${ellipsis(x.title,28)}</td>
+        <td>${x.category}</td>
+        <td>₹${x.price}</td>
+        <td>
+          <button class="btn sm" onclick="editFrame('${x.id}')">Edit</button>
+          <button class="btn sm danger" onclick="deleteFrame('${x.id}')">Delete</button>
+        </td>
+      </tr>`).join('');
+    }
+
+    // Events
+    $('#btnAdmin').addEventListener('click', ()=>{ adminModal.showModal() });
+    $('#btnSettings').addEventListener('click', ()=>{ settingsModal.showModal(); $('#waNumber').value=getWANumber(); $('#adminPassSettings').value=''; });
+    $('#btnClear').addEventListener('click', ()=>{ $('#searchCategory').value=''; $('#filterCategory').value=''; $('#minPrice').value=''; $('#maxPrice').value=''; $$('#chipbar .chip').forEach(c=>c.classList.remove('active')); render(); });
+    ['searchCategory','filterCategory','minPrice','maxPrice'].forEach(id=>{
+      document.getElementById(id).addEventListener('input', render)
+    });
+    document.getElementById('fImgSource').addEventListener('change', toggleImgSource);
+    function toggleImgSource(){ const src = $('#fImgSource').value; $('#urlRow').classList.toggle('hide', src!=='url'); $('#fileRow').classList.toggle('hide', src!=='file'); }
+    function resetDemo(){ if(confirm('Reset demo data and password?')){ localStorage.removeItem(LS_KEY); localStorage.removeItem(PASS_KEY); localStorage.removeItem('crafted_frames_reels_v1'); seedIfNeeded(); render(); } }
+
+    // Bootstrap app
+    seedIfNeeded();
+    render();
+  </script>
+</body>
+</html>
